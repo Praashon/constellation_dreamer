@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Constellation Dreamer | Real-Time Celestial Map</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="nebula"></div>
+    <div class="scanlines"></div>
+
+    <main class="app-container">
+      <header class="hero">
+        <h1 class="glint">Constellation Dreamer</h1>
+        <p class="subtitle">Celestial Monitoring System</p>
+        <div class="search-container">
+          <input
+            type="text"
+            id="locationSearch"
+            placeholder="LOCATE COORDINATES..."
+            spellcheck="false"
+          />
+          <button id="searchBtn">
+            <svg
+              class="btn-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="cosmos-view" id="interactiveZone">
+        <canvas id="starCanvas"></canvas>
+        <div class="overlay-data">
+          <div class="glass-card location-card animate-in">
+            <div class="label-group">
+              <svg
+                class="label-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span class="label">Ground Station</span>
+            </div>
+            <h2 id="locationName">Establishing Link...</h2>
+            <div class="coords">
+              <span id="lat">0.00° N</span>
+              <span id="lon">0.00° E</span>
+            </div>
+          </div>
+
+          <div class="glass-card moon-card animate-in">
+            <div class="label-group">
+              <svg
+                class="label-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                ></path>
+              </svg>
+              <span class="label">Lunar Logic</span>
+            </div>
+            <div class="moon-info">
+              <div class="moon-wrap">
+                <div id="moonIcon" class="moon-css"></div>
+              </div>
+              <div class="moon-details">
+                <h2 id="phaseName">Analyzing...</h2>
+                <p id="illumination">Signal weak</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="info-grid">
+        <div class="glass-card visible-constellations animate-in">
+          <h3>
+            <svg
+              class="h3-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+              ></polygon>
+            </svg>
+            Active Formations
+          </h3>
+          <ul id="constellationList"></ul>
+        </div>
+
+        <div class="glass-card bright-stars animate-in">
+          <h3>
+            <svg
+              class="h3-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="16"></line>
+              <line x1="8" y1="12" x2="16" y2="12"></line>
+            </svg>
+            High Magnitude Nodes
+          </h3>
+          <div id="starList" class="star-pill-container"></div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="status-bar"><span class="pulse"></span> System Nominal</div>
+        <p id="localTime">Initializing...</p>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
